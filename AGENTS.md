@@ -1,5 +1,7 @@
 # AGENTS.md — SASD PIMS
 
+> **Pending scope change CR-2026-12-14 ([#5](https://github.com/Robin-Goerlach/SASD-PIMS/issues/5)):** Read [functional amendment](docs/requirements/Lastenheft-Nachtrag-Projektwissen-und-Integration-2026-12-14.md), [technical amendment](docs/specification/Pflichtenheft-Nachtrag-Projektwissen-und-Integration-2026-12-14.md) and [architecture proposal](docs/architecture/ADR-CR-2026-12-14-Projektwissen-und-Integration.md) for future project knowledge, template and tool-link work. These are proposals pending explicit scope/architecture review. Do not silently expand the current milestone, replace existing Requirements/ExternalReferences, introduce a full task manager/Kanban, or implement a second requirements/task system alongside Reqloom/TaskHost. Passive links first; internal tasks and active adapters require separate approval.
+
 ## Purpose
 
 This file contains durable repository instructions for coding agents working on **SASD PIMS**.
