@@ -1,5 +1,9 @@
 # SASD PIMS
 
+**Language:** English | [Deutsch](README.de.md)
+
+> Documentation note: The status and usage descriptions below reflect the original 0.1.0 overview. For subsequent implementation evidence, see the [changelog](CHANGELOG.md) and [0.4.0 evidence](docs/releases/0.4.0/EVIDENCE.md). See the [documentation index](docs/README.md) for governing sources.
+
 > **Status:** `0.1.0` practical local project catalog implemented and under release verification.
 > It supports project master data, search, editing, reversible archiving, SQLite persistence,
 > JSON export and verified backup/restore.
