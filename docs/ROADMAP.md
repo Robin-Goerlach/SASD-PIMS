@@ -1,5 +1,9 @@
 # SASD PIMS Roadmap
 
+## Proposed expansion — CR-2026-12-14 (not scheduled)
+
+See the [functional amendment](requirements/Lastenheft-Nachtrag-Projektwissen-und-Integration-2026-12-14.md), [technical amendment](specification/Pflichtenheft-Nachtrag-Projektwissen-und-Integration-2026-12-14.md) and [architecture proposal](architecture/ADR-CR-2026-12-14-Projektwissen-und-Integration.md) ([#5](https://github.com/Robin-Goerlach/SASD-PIMS/issues/5)). Candidate sequence after scope and code review: (1) reuse existing typed HTTPS references for agile boards/issues, (2) chat summaries/external PDF and independent repository associations, (3) requirements library and version-bound templates, (4) task links and optional bounded local task registry after explicit scope approval, (5) later optional adapters, status synchronization, PDF search and AI. No release numbers, MVP obligations or active milestone are changed by this proposal.
+
 This roadmap is intentionally incremental. It must not be read as a promise that all later features are already implemented.
 
 ## Detailed planning baseline

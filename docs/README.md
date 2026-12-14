@@ -1,5 +1,9 @@
 # SASD PIMS Documentation
 
+## Pending change requests
+
+- CR-2026-12-14 / [#5](https://github.com/Robin-Goerlach/SASD-PIMS/issues/5): [Lastenheft amendment](requirements/Lastenheft-Nachtrag-Projektwissen-und-Integration-2026-12-14.md), [Pflichtenheft amendment and acceptance mapping](specification/Pflichtenheft-Nachtrag-Projektwissen-und-Integration-2026-12-14.md), [architecture amendment / ADR candidates](architecture/ADR-CR-2026-12-14-Projektwissen-und-Integration.md). Proposed scope, not an accepted implementation baseline. Existing document versions remain intact.
+
 This directory contains the version-controlled sources that govern implementation.
 
 ## Source hierarchy

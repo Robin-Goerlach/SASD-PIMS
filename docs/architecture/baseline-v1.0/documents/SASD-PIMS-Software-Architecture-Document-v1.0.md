@@ -1,5 +1,7 @@
 # SASD PIMS - Software Architecture Documentation
 
+> **Nachtragsverweis (14.12.2026, CR-2026-12-14):** [Architektur-Nachtrag / ADR-Kandidaten](../../ADR-CR-2026-12-14-Projektwissen-und-Integration.md). Die freigegebene Baseline 1.0 und ihr ADR-Register bleiben bis zur gesonderten Scope-/Architekturfreigabe gültig.
+
 ## Architekturkompendium und verbindliche Baseline 1.0
 
 **Dokumentstatus:** Freigegebene Architekturbaseline  

@@ -1,5 +1,7 @@
 # SASD PIMS – Lastenheft
 
+> **Nachtragsverweis (14.12.2026, CR-2026-12-14):** [Projektwissen, Vorlagen und Werkzeugverknüpfungen](../../Lastenheft-Nachtrag-Projektwissen-und-Integration-2026-12-14.md) dokumentiert die vorgeschlagenen Ergänzungen und Scope-Abweichungen. Die historische Version 0.1 bleibt maßgeblich bis zur ausdrücklichen Freigabe des Nachtrags.
+
 **Dokumentversion:** 0.1  
 **Status:** Entwurfsfassung zur fachlichen Prüfung  
 **Stand:** 28. Juli 2026  

@@ -1,4 +1,6 @@
 # SASD PIMS - Pflichtenheft
+
+> **Nachtragsverweis (14.12.2026, CR-2026-12-14):** [Technische Ergänzungen und Abnahmeplanung](../../Pflichtenheft-Nachtrag-Projektwissen-und-Integration-2026-12-14.md). Der Nachtrag ist ein Änderungsvorschlag, keine Änderung der bisherigen Implementierungsfreigabe.
 **Dokumentversion:** 0.1  
 **Status:** Technische Entwurfsfassung zur Prüfung  
 **Stand:** 29. Juli 2026  
