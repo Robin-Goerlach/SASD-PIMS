@@ -1,5 +1,7 @@
 # SASD PIMS — Decision Note 0.2.0: Project steering semantics
 
+**Language:** English | [Deutsch](DECISION-0.2.0-PROJECT-STEERING-SEMANTICS.de.md)
+
 **Status:** Approved for implementation  
 **Milestone:** `0.2.0 — Status, reviews and blockers`  
 **Date:** 2026-08-20

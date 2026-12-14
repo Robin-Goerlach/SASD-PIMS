@@ -1,5 +1,7 @@
 # SASD PIMS — Decision Note 0.3.0: Requirements and typed references
 
+**Language:** English | [Deutsch](DECISION-0.3.0-REQUIREMENTS-AND-REFERENCES.de.md)
+
 **Status:** Approved for implementation  
 **Milestone:** `0.3.0 — Requirements and typed references`  
 **Date:** 2026-08-20
