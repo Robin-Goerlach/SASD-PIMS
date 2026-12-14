@@ -1,5 +1,7 @@
 # Codex autonomous milestone task — 0.2.0
 
+**Language:** English | [Deutsch](MILESTONE-0.2.0.de.md)
+
 Implement the complete milestone:
 
 `0.2.0 — Status, reviews and blockers`

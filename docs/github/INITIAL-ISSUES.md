@@ -1,5 +1,7 @@
 # Initial Issues
 
+**Language:** English | [Deutsch](INITIAL-ISSUES.de.md)
+
 The following issues are intended as the first implementation backlog. Titles are ready for GitHub; acceptance criteria should be copied into each issue.
 
 
