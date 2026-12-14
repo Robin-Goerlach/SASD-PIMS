@@ -33,3 +33,14 @@ Bei Widersprüchen zwischen Dokumenten gilt:
 - Freigegebene Quelldokumente nicht stillschweigend umschreiben. Nachträge, Korrekturen oder ablösende Versionen dokumentieren.
 - Architekturabnahme und Implementierungsnachweise sind getrennte Zustände.
 - Bei Änderungen an Anforderungen, Schemata, Formaten oder Architekturentscheidungen die Rückverfolgbarkeit aktualisieren.
+
+## Sprach- und Übersetzungsrichtlinie
+
+- Englisch ist die Standardsprache der Dokumentation: `NAME.md`. Die deutsche Fassung liegt unmittelbar daneben als `NAME.de.md`, mit demselben Basisnamen im selben Verzeichnis.
+- Beide Fassungen müssen direkt unter der Überschrift aufeinander verweisen. Links zu anderen Dokumenten sollen nach Möglichkeit zur jeweiligen Sprachfassung führen.
+- Beide Fassungen sind im selben Änderungsvorgang synchron zu halten. Eine Übersetzung ist keine neue Anforderung, Architekturentscheidung, Abnahme oder Release-Freigabe.
+- Anforderungs- und ADR-Kennungen, Versionen, Befehle, Code, Pfade, Datenformate und tatsächliche UI-Beschriftungen unverändert lassen. Erläuternde Texte und gegebenenfalls Diagrammbeschriftungen ohne Änderung der technischen Bedeutung übersetzen.
+- Historische Nachweise und bestehende Dateipfade erhalten. Bei der Übersetzung eines freigegebenen Originals bleiben Freigabe und Herkunft unverändert; Abweichungen sind ausdrücklich anhand dieses Originals zu prüfen.
+- Vor dem Merge einer Dokumentationsänderung beide Fassungen auf Vollständigkeit, einheitliche Terminologie, gültige relative Links und Überschriftenanker prüfen. Eine Zusammenfassung darf eine vollständige Übersetzung nicht stillschweigend ersetzen.
+
+Die Sprachmigration ist erst abgeschlossen, wenn alle ursprünglichen Markdown-Dokumente in geprüfter englischer und deutscher Fassung vorliegen. Offene Arbeiten sind in [Entwurfs-PR #7](https://github.com/Robin-Goerlach/SASD-PIMS/pull/7) dokumentiert.
