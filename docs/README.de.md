@@ -13,7 +13,7 @@ Dieses Verzeichnis enthält die versionsverwalteten Quellen, die für die Implem
 1. `requirements/` – funktionale Anforderungen / Lastenheft.
 2. `specification/` – technische Spezifikation / Pflichtenheft.
 3. `architecture/` – freigegebene Softwarearchitektur und ADR-bezogene Register.
-4. `baseline/BASELINE.md` – Implementierungsfreigabe und Regeln zur Auflösung von Widersprüchen.
+4. [`baseline/BASELINE.de.md`](baseline/BASELINE.de.md) – Implementierungsfreigabe und Regeln zur Auflösung von Widersprüchen.
 5. `database/`, `ui/`, `testing/` – implementierungsnahe Spezifikationen.
 6. `implementation/` – Umfang des vertikalen Schnitts, Ready-to-Code-Status und initialer Umsetzungsplan.
 7. `planning/roadmap-v0.1/` und [ROADMAP.de.md](ROADMAP.de.md) – stufenweise Auslieferungsplanung.
@@ -23,7 +23,7 @@ Bei Widersprüchen zwischen Dokumenten gilt:
 - Das Lastenheft ist für die funktionale Zielsetzung und Priorität maßgeblich.
 - Das Pflichtenheft bestimmt die technische Auslegung, sofern diese dem Lastenheft nicht widerspricht.
 - Die Architekturbaseline bestimmt Systemgrenzen sowie Abhängigkeits- und Qualitätsregeln.
-- `baseline/BASELINE.md` dokumentiert explizite Abstimmungen und Implementierungsfreigaben.
+- [`baseline/BASELINE.de.md`](baseline/BASELINE.de.md) dokumentiert explizite Abstimmungen und Implementierungsfreigaben.
 - Code setzt ein maßgebliches Dokument nicht stillschweigend außer Kraft: Ein Widerspruch ist ein Fehler oder erfordert eine explizite Änderung bzw. einen ADR.
 
 ## Bearbeitungsregeln

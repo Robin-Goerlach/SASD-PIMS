@@ -134,7 +134,7 @@ Die freigegebene Architekturbaseline wird unter `docs/architecture/baseline-v1.0
 
 Das Repository enthält die Implementierungsbaseline, die für den ersten vertikalen Schnitt verwendet wurde:
 
-- [`docs/baseline/BASELINE.md`](docs/baseline/BASELINE.md) – Freigabenachweis, Quellenhierarchie und Abstimmungen;
+- [`docs/baseline/BASELINE.de.md`](docs/baseline/BASELINE.de.md) – Freigabenachweis, Quellenhierarchie und Abstimmungen;
 - [`docs/requirements/lastenheft-v0.1/documents/SASD-PIMS-Lastenheft-v0.1.md`](docs/requirements/lastenheft-v0.1/documents/SASD-PIMS-Lastenheft-v0.1.md) – funktionale Anforderungen;
 - [`docs/specification/pflichtenheft-v0.1/documents/SASD-PIMS-Pflichtenheft-v0.1.md`](docs/specification/pflichtenheft-v0.1/documents/SASD-PIMS-Pflichtenheft-v0.1.md) – technische Spezifikation;
 - [`docs/architecture/baseline-v1.0/documents/SASD-PIMS-Software-Architecture-Document-v1.0.md`](docs/architecture/baseline-v1.0/documents/SASD-PIMS-Software-Architecture-Document-v1.0.md) – freigegebene Architekturbaseline;
@@ -248,7 +248,6 @@ Sicherheitsprobleme dürfen nicht über einen öffentlichen Issue gemeldet werde
 | `0.2.0` | Status, Reviews und Blocker | Projektsteuerung |
 | `0.3.0` | Anforderungen und typisierte Referenzen | Grundlage der Rückverfolgbarkeit |
 | `0.4.0` | Suche, Rückverfolgbarkeit und portabler Austausch | Informationsabruf und reiner Export |
-| `0.4.0` | Suche, Rückverfolgbarkeit und portabler Export | Informationsabruf |
 | `0.5.0` | Verbindlichen MVP-Umfang vervollständigen | MVP |
 | `0.6.0` | Meilensteine, Entscheidungen und Risiken | Governance |
 | `0.7.0` | Minimale Produktbeziehung | Integrierte Nutzung vor 1.0 |

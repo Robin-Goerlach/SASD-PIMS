@@ -250,7 +250,6 @@ Security issues must not be reported through a public issue when they expose a v
 | `0.2.0` | Status, reviews and blockers | Project steering |
 | `0.3.0` | Requirements and typed references | Traceability foundation |
 | `0.4.0` | Search, traceability and portable exchange | Retrieval and export-only exchange |
-| `0.4.0` | Search, traceability and portable export | Information retrieval |
 | `0.5.0` | Complete mandatory MVP scope | MVP |
 | `0.6.0` | Milestones, decisions and risks | Governance |
 | `0.7.0` | Minimal product relationship | Integrated pre-1.0 use |
