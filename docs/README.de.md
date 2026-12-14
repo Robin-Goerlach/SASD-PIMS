@@ -4,7 +4,7 @@
 
 ## Offene Änderungsanträge
 
-- CR-2026-12-14 / [#5](https://github.com/Robin-Goerlach/SASD-PIMS/issues/5): [Lastenheft-Nachtrag](requirements/Lastenheft-Nachtrag-Projektwissen-und-Integration-2026-12-14.md), [Pflichtenheft-Nachtrag und Zuordnung der Abnahmekriterien](specification/Pflichtenheft-Nachtrag-Projektwissen-und-Integration-2026-12-14.md), [Architekturnachtrag / ADR-Kandidaten](architecture/ADR-CR-2026-12-14-Projektwissen-und-Integration.md). Vorgeschlagener Umfang, keine akzeptierte Implementierungsbaseline. Die vorhandenen Dokumentversionen bleiben unverändert.
+- CR-2026-12-14 / [#5](https://github.com/Robin-Goerlach/SASD-PIMS/issues/5): [Lastenheft-Nachtrag](requirements/Lastenheft-Nachtrag-Projektwissen-und-Integration-2026-12-14.de.md), [Pflichtenheft-Nachtrag und Zuordnung der Abnahmekriterien](specification/Pflichtenheft-Nachtrag-Projektwissen-und-Integration-2026-12-14.de.md), [Architekturnachtrag / ADR-Kandidaten](architecture/ADR-CR-2026-12-14-Projektwissen-und-Integration.de.md). Vorgeschlagener Umfang, keine akzeptierte Implementierungsbaseline. Die vorhandenen Dokumentversionen bleiben unverändert.
 
 Dieses Verzeichnis enthält die versionsverwalteten Quellen, die für die Implementierung maßgeblich sind.
 

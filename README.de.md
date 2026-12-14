@@ -141,7 +141,7 @@ Das Repository enthält die Implementierungsbaseline, die für den ersten vertik
 - [`docs/database/SASD-PIMS-Datenbankspezifikation-v0.1.md`](docs/database/SASD-PIMS-Datenbankspezifikation-v0.1.md) – Persistenzentwurf für `0.0.1-internal` und `0.1.0`;
 - [`docs/ui/SASD-PIMS-UI-UX-Spezifikation-v0.1.md`](docs/ui/SASD-PIMS-UI-UX-Spezifikation-v0.1.md) – minimales UI-Verhalten für die ersten beiden Stufen;
 - [`docs/testing/SASD-PIMS-Test-und-Abnahmespezifikation-v0.1.md`](docs/testing/SASD-PIMS-Test-und-Abnahmespezifikation-v0.1.md) – Verifikationsplan für den vertikalen Schnitt;
-- [`docs/implementation/VERTICAL-SLICE-0.0.1.md`](docs/implementation/VERTICAL-SLICE-0.0.1.md) – umsetzbarer Umfang und Definition of Done.
+- [`docs/implementation/VERTICAL-SLICE-0.0.1.de.md`](docs/implementation/VERTICAL-SLICE-0.0.1.de.md) – umsetzbarer Umfang und Definition of Done.
 
 Die Existenz einer Spezifikation bedeutet nicht, dass die entsprechende Funktion implementiert wurde.
 
