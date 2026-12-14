@@ -1,5 +1,7 @@
 # SASD PIMS Architecture
 
+**Language:** English | [Deutsch](README.de.md)
+
 The approved architecture baseline is versioned in this repository under:
 
 ```text

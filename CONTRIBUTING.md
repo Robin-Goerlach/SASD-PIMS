@@ -1,5 +1,7 @@
 # Contributing to SASD PIMS
 
+**Language:** English | [Deutsch](CONTRIBUTING.de.md)
+
 Thank you for considering a contribution.
 
 SASD PIMS is intentionally being developed as a small, maintainable Windows desktop application. Contributions should improve the product without turning it into a generic project-management platform.

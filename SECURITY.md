@@ -1,5 +1,7 @@
 # Security Policy
 
+**Language:** English | [Deutsch](SECURITY.de.md)
+
 ## Current support status
 
 SASD PIMS is currently in pre-implementation / pre-release development.

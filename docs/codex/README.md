@@ -1,5 +1,7 @@
 # Codex project instructions for SASD PIMS
 
+**Language:** English | [Deutsch](README.de.md)
+
 This package contains only repository-relevant Codex guidance. It does **not** contain package manifests, file inventories or transport-only metadata intended for Git.
 
 ## Files

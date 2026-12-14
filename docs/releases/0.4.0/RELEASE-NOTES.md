@@ -1,5 +1,7 @@
 # SASD PIMS 0.4.0 — Release Notes
 
+**Language:** English | [Deutsch](RELEASE-NOTES.de.md)
+
 `0.4.0` makes the accumulated local information searchable, navigable and portable.
 
 - bounded server-side SQLite search across Projects, Requirements, Blockers and ExternalReferences;
