@@ -1,79 +1,81 @@
-# SASD PIMS — Pflichtenheft-Nachtrag: Projektwissen, Vorlagen und Werkzeugverknüpfungen
+# SASD PIMS — Technical specification amendment: Project knowledge, templates and tool links
 
-**Stand:** 14.12.2026 · **Status:** Technischer Änderungsvorschlag / nicht zur Implementierung freigegeben · **Änderung:** CR-2026-12-14 ([#5](https://github.com/Robin-Goerlach/SASD-PIMS/issues/5))
+**Language:** English | [Deutsch](Pflichtenheft-Nachtrag-Projektwissen-und-Integration-2026-12-14.de.md)
 
-Grundlagen: [Lastenheft-Nachtrag](../requirements/Lastenheft-Nachtrag-Projektwissen-und-Integration-2026-12-14.md), [Pflichtenheft v0.1](pflichtenheft-v0.1/documents/SASD-PIMS-Pflichtenheft-v0.1.md), [Architektur-Nachtrag](../architecture/ADR-CR-2026-12-14-Projektwissen-und-Integration.md). Bestehende Projekt-/Requirement-/ExternalReference-Use-Cases, Sicherheits-, Migrations- und Exportverträge bleiben maßgeblich; die folgenden Entitäten sind logische Kandidaten, keine genehmigte physische Schemaänderung.
+**Date:** 2026-12-14 · **Status:** Technical change proposal / not approved for implementation · **Change:** CR-2026-12-14 ([#5](https://github.com/Robin-Goerlach/SASD-PIMS/issues/5))
 
-## 1. Technische Umsetzung
+Basis: [functional requirements amendment](../requirements/Lastenheft-Nachtrag-Projektwissen-und-Integration-2026-12-14.md), [technical specification v0.1](pflichtenheft-v0.1/documents/SASD-PIMS-Pflichtenheft-v0.1.md), [architecture amendment](../architecture/ADR-CR-2026-12-14-Projektwissen-und-Integration.md). Existing Project/Requirement/ExternalReference use cases, security, migration and export contracts remain authoritative; the following entities are logical candidates, not an approved physical schema change.
 
-| Bereich | Lösungsvorschlag |
+## 1. Technical implementation
+
+| Area | Proposed solution |
 | --- | --- |
-| Chat | Chat mit stabiler ID, normalisierter ProjectChat-Zuordnung (n:m), optionalen ChatRelations, Zeit-/Statusfeldern und Tags. SummaryRevision mit Markdown, Quellenstand, Revisionsnummer, Erfassungsdatum, Prüfflag; konsolidierte Revision getrennt von neuester Revision. Keine Volltranskriptpflicht. |
-| PDF | ArchiveRoot (lokal konfigurierbar), ArchiveReference mit relativem Pfad, Chat-ID, Versionsnummer, Exportdatum, optionaler SHA-256, Größe/Prüfstatus. Keine automatische Kopie oder Verschiebung. Anzeige fehlender/unzugänglicher Datei; explizite Verifikation, keine ungefragte Suche. Alte absolute lokale ExternalReferences weiterhin unterstützen. |
-| Repositories | RepositoryResource und ProjectRepository n:m; Anbieter-/Remote-ID optional, URI-Validierung; nicht aus Projektname ableiten. DokumentReference referenziert Resource und Pfad plus Ref-Art (Branch, Tag, Commit), alternativ externe URL. Commitbezug unveränderlich; Branch/Tag kann sich ändern. |
-| Quellen | Bestehende ExternalReference/RequirementSource erweitern oder auf gemeinsame Ressourcen referenzieren; Chat-/Summary-Revision, PDF-Seite oder Dokument-/Commitbezug optional verknüpfen. Kein paralleler allgemeiner Linkbestand. Bestehende projektlokale Referenz-Ownership nicht ohne Migration aufheben. |
-| Bibliothek | RequirementDefinition und unveränderliche freigegebene DefinitionRevision; ProjectRequirement bleibt bestehende projektlokale Entität mit stabiler Kennung, verweist auf konkrete Bibliotheksrevision und hält eigene Konkretisierung/Abweichung. Statusdimensionen unabhängig. Prüf-/Abnahmekriterien, Verifikation und Abnahme mit Datum und Nachweis. |
-| Vorlagen | ProjectTemplate, TemplateRevision, TemplateRequirement (Referenz auf DefinitionRevision), optionale Parent/Profile-Referenzen. Zusammensetzung als azyklischer Graph; Versionen und IDs explizit. Neue Revision statt Überschreiben veröffentlichter Vorlage. Preview berechnet Vereinigung, erkennt Konflikte und zeigt Diff. Apply transaktional und explizit, ohne stille Updates. |
-| Tasks | Nach Scope-ADR: LocalTask mit Projektbezug, Status, Priorität, optionaler Verantwortung, Herkunft/Ergebnis, Datum; ExternalTaskReference mit führendem System und externer ID/URL, optionalem lesendem Status-Snapshot. Gemeinsame fachliche Zuordnung über TaskRequirement n:m; Aufgabe ohne Anforderung zulässig. Keine automatisierte Requirement-Abnahme. |
-| Task-Vorlagen | TaskTemplateRevision, Zuordnung zur Vorlage/Anforderungsdefinition, Vorschau und explizite Übernahme; nachvollziehbare Herkunft; idempotente Wiederanwendung. |
-| Tools | Zunächst bestehendes ExternalReference-Modell für Projekt-/Requirement-Links verwenden (Semantik Board, Epic, Story, Issue etc. ergänzen, falls nötig). Später ExternalToolResource und ProjectTool n:m für gemeinsame Instanzen; projektspezifische Ziel-URL, optionaler Provider, Kategorie und Aktivitätszustand. Ein Task/Projekt kann unterschiedliche Ziele besitzen. Kein Provider-SDK für einfache Links. |
+| Chat | Chat with stable ID, normalized ProjectChat association (many-to-many), optional ChatRelations, time/status fields and tags. SummaryRevision with Markdown, source revision, revision number, capture date, review flag; consolidated revision separate from latest revision. No mandatory full transcript. |
+| PDF | ArchiveRoot (locally configurable), ArchiveReference with relative path, chat ID, version number, export date, optional SHA-256, size/verification status. No automatic copy or move. Indicate missing/inaccessible file; explicit verification, no unsolicited search. Continue to support old absolute local ExternalReferences. |
+| Repositories | RepositoryResource and ProjectRepository many-to-many; optional provider/remote ID, URI validation; do not derive from project name. DocumentReference references resource and path plus ref type (branch, tag, commit), alternatively external URL. Commit reference immutable; branch/tag can change. |
+| Sources | Extend existing ExternalReference/RequirementSource or reference shared resources; optionally link chat/summary revision, PDF page or document/commit reference. No parallel general link store. Do not abolish existing project-local reference ownership without migration. |
+| Library | RequirementDefinition and immutable approved DefinitionRevision; ProjectRequirement remains existing project-local entity with stable identifier, references a specific library revision and holds its own refinement/deviation. Independent status dimensions. Test/acceptance criteria, verification and acceptance with date and evidence. |
+| Templates | ProjectTemplate, TemplateRevision, TemplateRequirement (reference to DefinitionRevision), optional parent/profile references. Composition as an acyclic graph; versions and IDs explicit. New revision instead of overwriting published template. Preview computes union, detects conflicts and shows diff. Apply transactional and explicit, without silent updates. |
+| Tasks | After scope ADR: LocalTask with project association, status, priority, optional responsibility, origin/result, date; ExternalTaskReference with authoritative system and external ID/URL, optional read-only status snapshot. Common domain association through TaskRequirement many-to-many; task without requirement allowed. No automated requirement acceptance. |
+| Task templates | TaskTemplateRevision, association with template/requirement definition, preview and explicit adoption; traceable provenance; idempotent reapplication. |
+| Tools | Initially use existing ExternalReference model for Project/Requirement links (add board, epic, story, issue etc. semantics if necessary). Later ExternalToolResource and ProjectTool many-to-many for shared instances; project-specific target URL, optional provider, category and activity state. A task/project may have different targets. No provider SDK for simple links. |
 
-Project, Product, Requirement, Task, Milestone, Release, Decision, Risk bleiben unterschiedliche Fachkonzepte. Projektbezug ist für projektbezogene Instanzen erforderlich, globale Definitionen und Ressourcen können unabhängig existieren. Referenzielle Integrität, Archivierung, Löschschutz historischer Versionen und Konfliktprüfung sind zentral in Domain/Application zu behandeln. Projektübergreifende Links dürfen nicht zu unkontrollierter Änderung anderer Projekte führen.
+Project, Product, Requirement, Task, Milestone, Release, Decision, Risk remain distinct domain concepts. Project association is required for project-related instances; global definitions and resources may exist independently. Referential integrity, archiving, protection against deletion of historical versions and conflict checking must be handled centrally in Domain/Application. Cross-project links must not cause uncontrolled changes to other projects.
 
-## 2. UI und Arbeitsabläufe
+## 2. UI and workflows
 
-- Projektcockpit: Status, Standdatum/Review, Ziele, zuletzt konsolidierte Chat-Summary, offene Fragen/Blockaden, nächste Schritte, Anforderungen mit Konsolidierungsstatus und optional lokale/externe Tasks. Links zu Repository, Spezifikationen, PDF-Archiv, agilem Board, Issues, CI, Tests und Releases kontextbezogen öffnen.
-- Chat-Aufnahme: Titel/Datum/Quelle, Projekt(e), Summary einfügen, PDF-Datei auswählen und optional Hash ermitteln; Status und Version sichtbar. Summary-Vorlage als editierbarer Markdown-Text; keine externen Inhalte automatisch laden oder rendern. Volltextsuche über lokal gespeicherte Summaries; PDF-Inhaltsindex später optional.
-- Anforderungstriage: extrahierte/manuelle Kandidaten prüfen, duplizierte/widersprüchliche Aussagen markieren, Quellenrevision festhalten, bestehende Anforderung verknüpfen oder neue anlegen. Konsolidiert bedeutet dokumentiert/abgeglichen, nicht implementiert.
-- Vorlagenassistent: leeres Projekt oder Vorlage/Profil auswählen, erforderliche und optionale Einträge anzeigen, Konflikte lösen, Abweichungen begründen, Übernahme bestätigen. Bestehendes Projekt selektiv als Vorlage exportieren, projektspezifische/sensible Inhalte standardmäßig ausschließen.
-- Aufgaben/Tools: Board-Link auch ohne Tasks; Links am Projekt und Requirement öffnen; bei externer Aufgabe Statusquelle/-datum anzeigen oder unbekannt. Modus intern/extern/hybrid/deaktiviert konfigurierbar, ohne Datenverlust beim Wechsel. Kein Kanban-Editor.
-- Wiederaufnahme: aus aktuellen Fachdaten und Summaries eine datierte Ansicht/Markdown-Übersicht ableiten; fehlende oder alte Informationen deutlich markieren. Keine KI erforderlich.
+- Project cockpit: status, as-of date/review, objectives, last consolidated chat summary, open questions/blockers, next steps, requirements with consolidation state and optional local/external tasks. Open links to repository, specifications, PDF archive, agile board, issues, CI, tests and releases in context.
+- Chat intake: title/date/source, project(s), paste summary, select PDF file and optionally calculate hash; status and version visible. Summary template as editable Markdown text; do not automatically load or render external content. Full-text search across locally stored summaries; PDF content index optional later.
+- Requirements triage: review extracted/manual candidates, mark duplicate/conflicting statements, retain source revision, link existing requirement or create new one. Consolidated means documented/reconciled, not implemented.
+- Template wizard: select empty project or template/profile, display required and optional entries, resolve conflicts, justify deviations, confirm adoption. Selectively export existing project as a template, excluding project-specific/sensitive content by default.
+- Tasks/tools: board link even without tasks; open links at project and Requirement level; show status source/date or unknown for external task. Internal/external/hybrid/disabled mode configurable without data loss when switching. No Kanban editor.
+- Resumption: derive a dated view/Markdown overview from current domain data and summaries; clearly mark missing or stale information. No AI required.
 
-## 3. Schnittstellen und Datenhoheit
+## 3. Interfaces and data ownership
 
-PIMS ist führend für lokale Registerdaten und freigegebene lokale Entscheidungen/Abnahmen; GitHub ist führend für versionierte fachliche und technische Spezifikation, Quellcode, Issues und Releases. Spezifikationsbezug enthält mindestens Dokument-ID/URI, Version/Commit und optional Abschnitt/Requirement-ID. Unterschiedliche Revisionen bzw. Abweichungen werden als ausstehender Abgleich sichtbar. Export erzeugt kontrollierten Markdown-Änderungsvorschlag mit stabilen IDs und Revisionen; kein automatischer Commit. CI/Testsystem bleibt führend für technische Nachweise. Externer Task bleibt im Fremdsystem führend; ein lokaler Cache ist nur lesender Snapshot mit Zeitpunkt, Quelle und Aktualitätskennzeichen.
+PIMS is authoritative for local registry data and approved local decisions/acceptance; GitHub is authoritative for versioned functional and technical specification, source code, issues and releases. Specification reference contains at least document ID/URI, version/commit and optional section/Requirement ID. Different revisions or deviations are shown as pending reconciliation. Export generates controlled Markdown change proposal with stable IDs and revisions; no automatic commit. CI/test system remains authoritative for technical evidence. External task remains authoritative in the external system; a local cache is only a read-only snapshot with time, source and freshness marker.
 
-Integrationsstufen:
-1. Manuelle HTTPS-Links über vorhandenen Safe-Open-Use-Case, ohne Netzwerkprobe.
-2. Typisierte Referenzen und Zuordnungen zu Anforderungen/Tasks; Werkzeuginstanz nur bei belegtem Bedarf.
-3. Konfigurierbare URL-Vorlagen mit sicherer Parameterkodierung.
-4. Separat genehmigter lesender Adapter, begrenzte Antworten, Timeout/Abbruch, expliziter Abruf und Offline-Fallback.
-5. Kontrollierte Anlage externer Tasks mit Vorschau, Bestätigung und Idempotenz; Synchronisation nur mit gesonderter Konflikt-/Berechtigungsentscheidung.
+Integration stages:
+1. Manual HTTPS links through existing Safe Open use case, without network probing.
+2. Typed references and associations with requirements/tasks; tool instance only on demonstrated need.
+3. Configurable URL templates with safe parameter encoding.
+4. Separately approved read-only adapter, bounded responses, timeout/cancellation, explicit retrieval and offline fallback.
+5. Controlled creation of external tasks with preview, confirmation and idempotency; synchronization only with separate conflict/authorization decision.
 
-Kein paralleler Provider-/Task-Status, keine gemeinsam beschreibbare Fremddatenbank. Reqloom und SASD-TaskHost-Local auf tatsächlich nutzbare Fachlogik/Verträge prüfen, bevor neuer Code entsteht; keine Kopplung an deren UI oder Datenbank.
+No parallel provider/task status, no jointly writable external database. Review Reqloom and SASD-TaskHost-Local for actually reusable domain logic/contracts before creating new code; no coupling to their UI or database.
 
-## 4. Persistenz, Suche und Sicherheits-/Qualitätsanforderungen
+## 4. Persistence, search and security/quality requirements
 
-SQLite/EF Core, additive migrationssichere Erweiterungen; bestehende IDs, Historie und Referenzen erhalten. Vor Migration verifizierter Backup, atomare Anwendung, Fehlermeldung und Recovery gemäß Baseline. Export-/Importformat erst nach Schema-/Kompatibilitätsreview erweitern: Referenzen, Revisionsbindungen, Beziehungen und Statusquellen vollständig abbilden; lokale Pfade maschinenlokal kennzeichnen. Externe PDF-Dateien nicht automatisch in JSON/DB-Backup einbetten, separate Archivsicherung dokumentieren. Unbekannte oder nicht auflösbare Ressourcen in Import-Vorschau anzeigen, keine Daten ungeprüft überschreiben. Suche begrenzen, paginieren, nach Projekt/Typ/Status filtern; FTS/semantische Suche nur bei Bedarf. Projektübergreifende Matrix ist abgeleitete Ansicht, keine duplizierte Datenhaltung.
+SQLite/EF Core, additive migration-safe extensions; retain existing IDs, history and references. Before migration, verified backup, atomic application, error message and recovery according to baseline. Extend export/import format only after schema/compatibility review: fully represent references, revision bindings, relationships and status sources; mark local paths as machine-local. Do not automatically embed external PDFs in JSON/database backup; document separate archive backup. Show unknown or unresolvable resources in import preview; do not overwrite data without review. Bound search, paginate, filter by project/type/status; FTS/semantic search only as needed. Cross-project matrix is a derived view, not duplicate data storage.
 
-HTTPS-Link validieren über bestehende zentrale Policy; keine eingebetteten Credentials, Secret-Parameter, unsichere Schemes oder ungeprüfte Shell-Argumente; nur explizites Öffnen per OS-Browser, kein Hintergrundfetch. Lokale Archivpfade auf gültige konfigurierte Roots/zulässige Ziele prüfen, Traversal und unerwartete Pfadumleitung verhindern. Markdown als nicht vertrauenswürdigen Inhalt behandeln, keine Skripte oder automatischen Remote-Ressourcen. Keine Chat-/PDF-Inhalte, Zugangsdaten oder sensible Ziel-URLs in Logs; Audit selektiv und datensparsam. Adapter-Credentials später über genehmigte OS-Secret-Speicherung, nicht in SQLite/Export. Alle Kernfunktionen bleiben ohne Netzwerk und Providerkonto nutzbar. Neue UI respektiert Tastatur, DPI, Screenreader-Grundlagen und bestehende Lokalisierung.
+Validate HTTPS links using existing central policy; no embedded credentials, secret parameters, unsafe schemes or unchecked shell arguments; explicit opening only via OS browser, no background fetch. Validate local archive paths against valid configured roots/allowed targets, prevent traversal and unexpected path redirection. Treat Markdown as untrusted content, no scripts or automatic remote resources. No chat/PDF content, credentials or sensitive target URLs in logs; selective and data-minimizing audit. Adapter credentials later through approved OS secret storage, not in SQLite/export. All core functions remain usable without network and provider account. New UI respects keyboard, DPI, screen reader fundamentals and existing localization.
 
-## 5. Rückverfolgbarkeit und Abnahmeplan
+## 5. Traceability and acceptance plan
 
-Test-IDs sind Vorschläge; alle folgenden Prüfungen sind **offen**, nicht als bestanden zu interpretieren. Ergänzen bestehende AT-F-REQ/PRO/REF/SRH/EXP/SEC, ersetzen sie nicht. Die jeweiligen Akzeptanzkriterien des Lastenheft-Nachtrags gelten zusätzlich einzeln.
+Test IDs are proposals; all the following tests are **open**, not to be interpreted as passed. They supplement existing AT-F-REQ/PRO/REF/SRH/EXP/SEC, not replace them. The respective acceptance criteria of the functional requirements amendment apply individually in addition.
 
-| Test-ID | Lastenheft-ID | Prüfverfahren / erwarteter Nachweis |
+| Test ID | Functional requirement ID | Test procedure / expected evidence |
 | --- | --- | --- |
-| AT-CR-KNW-01 | LF-KNW-001, 002, 005 | Real-SQLite: Chat mehreren Projekten zuordnen, zweite Revision speichern, vorherige und nachfolgende verlinken, Suche, Reload, Konsolidierungsstand erhalten. |
-| AT-CR-KNW-02 | LF-KNW-003 | Zwei PDF-Exporte, Root-Wechsel, fehlende Datei, manipulierte Prüfsumme, Traversal-Negativtest; keine ungewollte Kopie. |
-| AT-CR-KNW-03 | LF-KNW-004, 006, 007 | UI: Summary-Standard, nicht belegter Status, Wiederaufnahme-Drilldown und Kandidatenübernahme erst nach Bestätigung. |
-| AT-CR-REP-01 | LF-REP-001, 003 | Repo n:m, unterschiedlicher Name, Projekt ohne Repo, Teilprojekt, Archivieren/Umbenennen ohne Verlust; Reload/Export. |
-| AT-CR-REP-02 | LF-REP-002 | Beweglicher Branch-/Tag-Bezug und historischer Commit-Link getrennt öffnen; ungültiger Ref/URI abweisen. |
-| AT-CR-RLB-01 | LF-RLB-001, 002, 003 | Bibliothek/Projektanforderung, Version pinnen, Konkretisierung, alte Fassung unverändert; Projekt A/B unabhängig. |
-| AT-CR-RLB-02 | LF-RLB-004, 005, 006 | Projektübergreifende Relation, Ausnahme, Statusdimensionen unabhängig, fehlende Spezifikation/Nachweise sichtbar, Matrix-Drilldown. |
-| AT-CR-RLB-03 | LF-RLB-007 | Reproduzierbarer Markdown-Export mit IDs/Revisionen/Quellen, keine Remote-Schreiboperation. |
-| AT-CR-TPL-01 | LF-TPL-001, 002 | Leeres Projekt und kombinierte Vorlage, Dublette, widersprüchliche Version und Zyklus; Preview/Cancel/atomarer Apply. |
-| AT-CR-TPL-02 | LF-TPL-003, 004 | Vorlagen-Diff, explizites Upgrade, alte Projektfassung intakt; selektive Extraktion ohne sensible Daten. |
-| AT-CR-TPL-03 | LF-TPL-005 | Link zu RDS/Repo-/CI-Template ohne eingebauten Generator. |
-| AT-CR-TSK-01 | LF-TSK-001, 002, 003 | Task ohne Requirement und n:m; Status, Abhängigkeit/Zyklus, Historie, keine automatische Abnahme bei Task-Abschluss. |
-| AT-CR-TSK-02 | LF-TSK-004, 005 | Kandidat/Task-Template kontrolliert übernehmen, erneute Anwendung ohne Dubletten; externe Statusänderung nicht lokal editierbar, Moduswechsel erhält Daten. |
-| AT-CR-INT-01 | LF-INT-001, 002, 003, 004 | Board-Link und direkte Issue-/Story-Links mehrerer Anbieter, gemeinsame Instanz; Projektcockpit ohne Link/offline weiterhin nutzbar; kein API-Call. |
-| AT-CR-INT-02 | LF-INT-005, 006 | Nur falls freigegeben: Fake-Adapter, Timeout, ungültige Antwort, abgelaufener Snapshot, Schreibbestätigung/Idempotenz/Konflikt. |
-| AT-CR-SEC-01 | LF-INT-007 | Negative URI-/Credential-/Markdown-/Pfadtests, Logs/Export ohne Geheimnisse, keine ungefragte Netzübertragung. |
-| AT-CR-OPS-01 | LF-INT-008 | Real-SQLite-Migration, Export/Import-Roundtrip soweit freigegeben, Backup/Restore mit Beziehungen und Revisionen, getrennte Archivverantwortung, Offline- und UI-Smoke-Test. |
+| AT-CR-KNW-01 | LF-KNW-001, 002, 005 | Real SQLite: associate chat with multiple projects, save second revision, link previous and subsequent chats, search, reload, retain consolidation state. |
+| AT-CR-KNW-02 | LF-KNW-003 | Two PDF exports, root change, missing file, tampered checksum, negative traversal test; no unwanted copy. |
+| AT-CR-KNW-03 | LF-KNW-004, 006, 007 | UI: summary standard, unsubstantiated status, resumption drilldown and candidate adoption only after confirmation. |
+| AT-CR-REP-01 | LF-REP-001, 003 | Repository many-to-many, different name, project without repository, subproject, archive/rename without loss; reload/export. |
+| AT-CR-REP-02 | LF-REP-002 | Open movable branch/tag reference and historical commit link separately; reject invalid ref/URI. |
+| AT-CR-RLB-01 | LF-RLB-001, 002, 003 | Library/project requirement, pin version, refinement, old revision unchanged; Project A/B independent. |
+| AT-CR-RLB-02 | LF-RLB-004, 005, 006 | Cross-project relation, exception, independent status dimensions, missing specification/evidence visible, matrix drilldown. |
+| AT-CR-RLB-03 | LF-RLB-007 | Reproducible Markdown export with IDs/revisions/sources, no remote write operation. |
+| AT-CR-TPL-01 | LF-TPL-001, 002 | Empty project and combined template, duplicate, conflicting version and cycle; preview/cancel/atomic apply. |
+| AT-CR-TPL-02 | LF-TPL-003, 004 | Template diff, explicit upgrade, old project revision intact; selective extraction without sensitive data. |
+| AT-CR-TPL-03 | LF-TPL-005 | Link to RDS/repository/CI template without built-in generator. |
+| AT-CR-TSK-01 | LF-TSK-001, 002, 003 | Task without requirement and many-to-many; status, dependency/cycle, history, no automatic acceptance on task completion. |
+| AT-CR-TSK-02 | LF-TSK-004, 005 | Controlled adoption of candidate/task template, reapplication without duplicates; external status change not locally editable, mode switch preserves data. |
+| AT-CR-INT-01 | LF-INT-001, 002, 003, 004 | Board link and direct issue/story links of multiple providers, shared instance; project cockpit remains usable without link/offline; no API call. |
+| AT-CR-INT-02 | LF-INT-005, 006 | Only if approved: fake adapter, timeout, invalid response, expired snapshot, write confirmation/idempotency/conflict. |
+| AT-CR-SEC-01 | LF-INT-007 | Negative URI/credential/Markdown/path tests, logs/export without secrets, no unsolicited network transmission. |
+| AT-CR-OPS-01 | LF-INT-008 | Real SQLite migration, export/import round trip as approved, backup/restore with relationships and revisions, separate archive responsibility, offline and UI smoke test. |
 
-Zusätzlich Architekturtests für Abhängigkeitsrichtung und Domain-Unabhängigkeit, Performance-Baseline mit realistischer Chat-/Requirement-Menge vor FTS-Entscheidung sowie Regressionstests der bestehenden Version. Kein neuer Test gilt allein durch diesen Plan als implementiert.
+Additionally, architecture tests for dependency direction and Domain independence, performance baseline with realistic chat/requirement volumes before FTS decision and regression tests of existing version. No new test is considered implemented solely by this plan.
 
-## 6. Umsetzungsgrenzen und offene Entscheidungen
+## 6. Implementation boundaries and open decisions
 
-Aktuellen Code-/Teststand (README und Changelog weichen voneinander ab) vor Implementierungsplanung prüfen. Keine Migration, API, neue Library oder automatische Synchronisation aus diesem Dokument allein ableiten. Vor Scope-Freigabe klären: lokale Tasks versus TaskHost, Reqloom-Abgrenzung, Modell/Versionierung externer Referenzen, Aufbewahrung/Backup des PDF-Archivs, fachliche Statusvokabulare, Zuordnung der Ausbaustufen zum bestehenden Releaseplan. Bestehende Baseline und AGENTS-Milestone gelten bis zur expliziten Entscheidung.
+Review current code/test state (README and changelog differ) before implementation planning. Do not infer migration, API, new library or automatic synchronization from this document alone. Clarify before scope approval: local tasks versus TaskHost, Reqloom boundary, model/versioning of external references, retention/backup of PDF archive, domain status vocabularies, mapping expansion stages to existing release plan. Existing baseline and AGENTS milestone remain in force until explicit decision.
