@@ -1,5 +1,7 @@
 # `0.0.1-internal` — Vertical Slice Implementation Contract
 
+**Language:** English | [Deutsch](VERTICAL-SLICE-0.0.1.de.md)
+
 **Purpose:** Prove the accepted architecture with the smallest complete workflow.
 
 ## User-visible story

@@ -1,5 +1,7 @@
 # Third-party notices — 0.0.1-internal
 
+**Language:** English | [Deutsch](THIRD-PARTY-NOTICES.de.md)
+
 This inventory records direct runtime and test dependencies. Transitive packages inherit from
 these dependency families and are available in the NuGet restore graph produced by
 `dotnet package list --project Sasd.Pims.slnx --include-transitive`.

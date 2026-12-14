@@ -1,5 +1,7 @@
 # First Codex task — `0.0.1-internal`
 
+**Language:** English | [Deutsch](FIRST-TASK-0.0.1.de.md)
+
 Use this as the first development assignment after `AGENTS.md` is committed.
 
 ## Target commit
