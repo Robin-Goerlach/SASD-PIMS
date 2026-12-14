@@ -1,5 +1,7 @@
 # Changelog
 
+**Language:** English | [Deutsch](CHANGELOG.de.md)
+
 All notable changes to SASD PIMS will be documented in this file.
 
 The project intends to follow [Semantic Versioning](https://semver.org/) once release artifacts exist. Before 1.0, minor versions may still contain deliberate compatibility changes, but such changes must be called out in release notes and migration documentation.

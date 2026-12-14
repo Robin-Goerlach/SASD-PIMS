@@ -1,5 +1,7 @@
 # Recommended GitHub Labels
 
+**Language:** English | [Deutsch](ISSUE-LABELS.de.md)
+
 Keep the initial label set small enough to use consistently.
 
 | Label | Colour | Purpose |

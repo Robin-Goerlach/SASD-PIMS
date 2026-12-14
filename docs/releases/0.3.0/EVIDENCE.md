@@ -1,5 +1,7 @@
 # Implementation evidence — 0.3.0
 
+**Language:** English | [Deutsch](EVIDENCE.de.md)
+
 **Evidence date:** 2026-08-20
 
 **Release source commit:** `25259e2`

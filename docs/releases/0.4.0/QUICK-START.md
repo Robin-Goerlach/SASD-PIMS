@@ -1,5 +1,7 @@
 # SASD PIMS 0.4.0 — Quick Start
 
+**Language:** English | [Deutsch](QUICK-START.de.md)
+
 1. Extract the ZIP on Windows 11 x64 and start `Sasd.Pims.WinForms.exe`.
 2. Press Ctrl+F or choose **Ansicht → Globale Suche** to search Projects, Requirements, Blockers and references.
 3. Combine object/Project filters and use **Filter zurücksetzen** to return to the unfiltered view.

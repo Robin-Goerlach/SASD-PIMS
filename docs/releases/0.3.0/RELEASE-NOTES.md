@@ -1,5 +1,7 @@
 # SASD PIMS 0.3.0 — Release Notes
 
+**Language:** English | [Deutsch](RELEASE-NOTES.de.md)
+
 `0.3.0` adds structured project Requirements and manually maintained typed references.
 
 - stable project-local Requirement keys;

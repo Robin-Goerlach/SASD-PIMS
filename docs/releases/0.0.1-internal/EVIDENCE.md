@@ -1,5 +1,7 @@
 # Implementation evidence — 0.0.1-internal
 
+**Language:** English | [Deutsch](EVIDENCE.de.md)
+
 **Evidence date:** 2026-08-20
 **Implementation commit:** `e45fd20e087c753fef67bb5eb15d4bd6d111c6f9`
 **Branch:** `codex/0.0.1-internal`

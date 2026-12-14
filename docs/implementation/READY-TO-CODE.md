@@ -1,5 +1,7 @@
 # SASD PIMS — Ready-to-Code Assessment
 
+**Language:** English | [Deutsch](READY-TO-CODE.de.md)
+
 **Decision:** `READY TO CODE` after this baseline changeset is committed.  
 **Scope:** Start `0.0.1-internal — Vertical Slice`.
 

@@ -1,5 +1,7 @@
 # SASD PIMS — Decision Note 0.4.0: Search, traceability and portable exchange
 
+**Language:** English | [Deutsch](DECISION-0.4.0-SEARCH-TRACEABILITY-AND-EXCHANGE.de.md)
+
 **Status:** Approved for implementation  
 **Milestone:** `0.4.0 — Search, traceability and portable exchange`  
 **Date:** 2026-08-20

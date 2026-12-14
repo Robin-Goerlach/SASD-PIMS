@@ -1,5 +1,7 @@
 # Codex milestone contract — 0.3.0
 
+**Language:** English | [Deutsch](MILESTONE-0.3.0.de.md)
+
 ## Goal
 
 Implement structured project Requirements, ordered acceptance criteria and manually maintained typed references with safe validation/opening, without copying external content or introducing task/document management.

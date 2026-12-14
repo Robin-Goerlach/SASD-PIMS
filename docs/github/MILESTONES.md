@@ -1,5 +1,7 @@
 # Initial GitHub Milestones
 
+**Language:** English | [Deutsch](MILESTONES.de.md)
+
 Create only the near-term milestones initially. Later milestones can remain in `docs/ROADMAP.md` until the previous stages are close enough to plan meaningfully.
 
 | Milestone | Goal | Exit criterion |

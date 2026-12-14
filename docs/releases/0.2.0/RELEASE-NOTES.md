@@ -1,5 +1,7 @@
 # SASD PIMS 0.2.0 — Release Notes
 
+**Language:** English | [Deutsch](RELEASE-NOTES.de.md)
+
 `0.2.0` extends the practical local project catalog with lightweight project steering.
 
 Available functions:

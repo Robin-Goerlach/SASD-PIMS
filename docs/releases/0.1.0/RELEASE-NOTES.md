@@ -1,5 +1,7 @@
 # SASD PIMS 0.1.0 — Release Notes
 
+**Language:** English | [Deutsch](RELEASE-NOTES.de.md)
+
 `0.1.0` is the first practically usable local project-catalog release for Windows 11 x64.
 
 Available functions:

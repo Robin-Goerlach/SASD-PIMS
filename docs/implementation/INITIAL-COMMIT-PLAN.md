@@ -1,5 +1,7 @@
 # Initial Commit Plan
 
+**Language:** English | [Deutsch](INITIAL-COMMIT-PLAN.de.md)
+
 Recommended sequence after the Ready-to-Code baseline:
 
 1. `chore(solution): scaffold .NET 10 solution structure`

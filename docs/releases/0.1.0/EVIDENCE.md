@@ -1,5 +1,7 @@
 # Implementation evidence — 0.1.0
 
+**Language:** English | [Deutsch](EVIDENCE.de.md)
+
 **Evidence date:** 2026-08-20  
 **Release source commit:** `f6f92c9`  
 **Branch:** `codex/0.1.0`  

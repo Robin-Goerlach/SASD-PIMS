@@ -1,5 +1,7 @@
 # SASD PIMS — Implementation Baseline
 
+**Language:** English | [Deutsch](BASELINE.de.md)
+
 > **Change-control record (14 December 2026):** [CR-2026-12-14 architecture proposal](../architecture/ADR-CR-2026-12-14-Projektwissen-und-Integration.md), [functional amendment](../requirements/Lastenheft-Nachtrag-Projektwissen-und-Integration-2026-12-14.md) and [technical amendment](../specification/Pflichtenheft-Nachtrag-Projektwissen-und-Integration-2026-12-14.md) are recorded for [scope review #5](https://github.com/Robin-Goerlach/SASD-PIMS/issues/5). They do not supersede this approved baseline, activate a milestone or authorize implementation. A limited local task register requires an explicit scope exception; existing typed references are the first integration path.
 
 **Baseline ID:** PIMS-IMPLEMENTATION-BASELINE-2026-08  

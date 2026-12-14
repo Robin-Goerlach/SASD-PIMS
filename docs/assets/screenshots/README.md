@@ -1,5 +1,7 @@
 # Screenshot and Demo Concept
 
+**Language:** English | [Deutsch](README.de.md)
+
 This directory distinguishes strictly between **design concepts** and **verified screenshots of implemented functionality**.
 
 `00-ui-concept-project-dashboard.png` is a generated design concept. It may be displayed in the repository README only when it is clearly labelled as a concept and not as proof of implementation.

@@ -1,5 +1,7 @@
 # Codex milestone contract — 0.4.0
 
+**Language:** English | [Deutsch](MILESTONE-0.4.0.de.md)
+
 ## Goal
 
 Make accumulated PIMS information locally searchable, navigable through existing traceability, selectively auditable and portable through deterministic JSON and Markdown exports.

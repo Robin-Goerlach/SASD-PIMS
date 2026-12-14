@@ -1,5 +1,7 @@
 # SASD PIMS 0.1.0 — Quick Start
 
+**Language:** English | [Deutsch](QUICK-START.de.md)
+
 1. Extract `SASD-PIMS-0.1.0-win-x64.zip` to a writable local directory.
 2. Start `Sasd.Pims.WinForms.exe`. No separate .NET runtime or database server is required.
 3. Use **Neu** to create a project. The project key is stable after creation.

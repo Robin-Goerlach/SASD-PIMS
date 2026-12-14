@@ -1,5 +1,7 @@
 # GitHub Repository Preparation
 
+**Language:** English | [Deutsch](REPOSITORY-GOVERNANCE.de.md)
+
 ## Recommended repository name
 
 `SASD-PIMS`

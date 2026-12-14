@@ -1,5 +1,7 @@
 # Release Preparation
 
+**Language:** English | [Deutsch](RELEASE-PREPARATION.de.md)
+
 ## Versioning
 
 Use Semantic Versioning as the public version vocabulary.

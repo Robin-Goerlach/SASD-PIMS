@@ -1,5 +1,7 @@
 # SASD PIMS 0.0.1-internal
 
+**Language:** English | [Deutsch](RELEASE-NOTES.de.md)
+
 This is an internal architecture proof for Windows 11 x64. It is not a supported production release.
 
 ## Included
