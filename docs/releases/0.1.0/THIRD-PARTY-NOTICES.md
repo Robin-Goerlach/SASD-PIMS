@@ -1,5 +1,7 @@
 # Third-party notices — SASD PIMS 0.1.0
 
+**Language:** English | [Deutsch](THIRD-PARTY-NOTICES.de.md)
+
 Direct NuGet dependencies are unchanged from `0.0.1-internal`:
 
 - Microsoft.EntityFrameworkCore.Sqlite 10.0.10 — MIT — SQLite persistence;

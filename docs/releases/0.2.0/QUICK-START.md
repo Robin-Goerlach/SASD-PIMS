@@ -1,5 +1,7 @@
 # SASD PIMS 0.2.0 — Quick Start
 
+**Language:** English | [Deutsch](QUICK-START.de.md)
+
 1. Extract the ZIP to a local directory on Windows 11 x64.
 2. Start `Sasd.Pims.WinForms.exe`.
 3. Select a project or create one with **Neu**.

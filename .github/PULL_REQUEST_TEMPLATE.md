@@ -1,5 +1,7 @@
 ## What does this change?
 
+<!-- German translation: PULL_REQUEST_TEMPLATE.de.md -->
+
 <!-- Describe the problem and the outcome, not only the implementation. -->
 
 ## Related issue / milestone

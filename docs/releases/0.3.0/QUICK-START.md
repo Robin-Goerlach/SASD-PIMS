@@ -1,5 +1,7 @@
 # SASD PIMS 0.3.0 — Quick Start
 
+**Language:** English | [Deutsch](QUICK-START.de.md)
+
 1. Extract the ZIP on Windows 11 x64 and start `Sasd.Pims.WinForms.exe`.
 2. Select or create a Project.
 3. Choose **Anforderungen** or **Projekt → Anforderungen und Referenzen**.
