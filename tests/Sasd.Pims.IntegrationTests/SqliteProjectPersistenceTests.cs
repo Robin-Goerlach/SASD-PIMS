@@ -1,3 +1,5 @@
+using Microsoft.Extensions.Logging.Abstractions;
+using Sasd.Pims.Application.Diagnostics;
 using Microsoft.EntityFrameworkCore;
 using Sasd.Pims.Application.Projects;
 using Sasd.Pims.Domain.Projects;
@@ -254,6 +256,107 @@ public sealed class SqliteProjectPersistenceTests
 
         Assert.NotNull(loaded);
         Assert.Equal(project.Id, loaded.Id);
+    }
+
+    /// <summary>PT-01: isolated product use cases and real SQLite, two similarly named projects.</summary>
+    [Fact]
+    public async Task ProductTransferCatalogPreservesIdentityRevisionAndArchiveIndependence()
+    {
+        var ct = TestContext.Current.CancellationToken;
+        await using var database = await SqliteTestDatabase.CreateAsync(ct);
+        var repository = new SqliteProjectRepository(database.Factory);
+        var failure = new OperationFailureHandler(NullLogger<OperationFailureHandler>.Instance);
+        var create = new CreateProject(repository, TimeProvider.System, failure);
+        var list = new ListProjects(repository, failure);
+        var load = new LoadProject(repository, failure);
+        var edit = new UpdateProject(repository, TimeProvider.System, failure);
+        var archive = new SetProjectArchiveState(repository, TimeProvider.System, failure);
+        var first = await create.ExecuteAsync(new("TRANSFER-A", "Atlas Nord", "Synthetic A"), ct);
+        var second = await create.ExecuteAsync(new("TRANSFER-B", "Atlas Nord Test", "Synthetic B"), ct);
+        Assert.Equal(ProjectOperationStatus.Success, first.Status);
+        Assert.Equal(ProjectOperationStatus.Success, second.Status);
+        var a = first.Value!;
+        var b = second.Value!;
+        Assert.NotEqual(a.Id, b.Id);
+        var matching = await list.ExecuteAsync(new ProjectCatalogFilter(SearchText: "Atlas"), ct);
+        Assert.Equal(ProjectOperationStatus.Success, matching.Status);
+        Assert.Equal(new[] { a.Id, b.Id }, matching.Value!.Select(row => row.Id));
+        var selected = await load.ExecuteAsync(a.Id, ct);
+        Assert.Equal(a.Id, selected.Value!.Id);
+        var command = new UpdateProjectCommand(a.Id, a.Revision, "Atlas Nord updated", "Synthetic A", null,
+            null, null, null, null, ["review"]);
+        var updated = await edit.ExecuteAsync(command, ct);
+        Assert.Equal(ProjectOperationStatus.Success, updated.Status);
+        Assert.Equal(a.Revision + 1, updated.Value!.Revision);
+        Assert.Equal(ProjectOperationStatus.Conflict, (await edit.ExecuteAsync(command with { Name = "Stale" }, ct)).Status);
+        Assert.Equal(ProjectOperationStatus.Conflict, (await archive.ExecuteAsync(a.Id, a.Revision, true, ct)).Status);
+        var archived = await archive.ExecuteAsync(a.Id, updated.Value.Revision, true, ct);
+        Assert.Equal(ProjectOperationStatus.Success, archived.Status);
+        Assert.True(archived.Value!.IsArchived);
+        Assert.Equal(updated.Value.Revision + 1, archived.Value.Revision);
+        Assert.Equal(a.ActivityState, archived.Value.ActivityState);
+        Assert.Equal(a.Phase, archived.Value.Phase);
+        Assert.Equal(b.Id, Assert.Single((await list.ExecuteAsync(new ProjectCatalogFilter(SearchText: "Atlas"), ct)).Value!).Id);
+        var inclusive = await list.ExecuteAsync(new ProjectCatalogFilter(IncludeArchived: true, SearchText: "Atlas"), ct);
+        Assert.Equal(2, inclusive.Value!.Count);
+        Assert.Contains(inclusive.Value!, row => row.Id == a.Id && row.IsArchived);
+        var reopened = new SqliteProjectRepository(new PimsDbContextFactory(database.DatabasePath, pooling: false));
+        var persisted = await reopened.GetByIdAsync(a.Id, ct);
+        Assert.True(persisted!.IsArchived);
+        Assert.Equal("Atlas Nord updated", persisted.Name);
+        Assert.Equal(archived.Value.Revision, persisted.Revision);
+        var reactivated = await new SetProjectArchiveState(reopened, TimeProvider.System, failure)
+            .ExecuteAsync(a.Id, persisted.Revision, false, ct);
+        Assert.Equal(ProjectOperationStatus.Success, reactivated.Status);
+        Assert.False(reactivated.Value!.IsArchived);
+        Assert.Equal(a.Id, reactivated.Value.Id);
+        Assert.Equal(persisted.Revision + 1, reactivated.Value.Revision);
+        Assert.Equal(a.ActivityState, reactivated.Value.ActivityState);
+        var untouched = await reopened.GetByIdAsync(b.Id, ct);
+        Assert.Equal(b.Revision, untouched!.Revision);
+        Assert.Equal(b.Name, untouched.Name);
+        Assert.False(untouched.IsArchived);
+    }
+
+    /// <summary>PT-02: characterize a write exception before or after actual SQLite commit, not a production transport.</summary>
+    [Theory]
+    [InlineData(false)]
+    [InlineData(true)]
+    public async Task ProductTransferLostReplyCannotBeInferredFromInfrastructureFailure(bool commitFirst)
+    {
+        var ct = TestContext.Current.CancellationToken;
+        await using var database = await SqliteTestDatabase.CreateAsync(ct);
+        var real = new SqliteProjectRepository(database.Factory);
+        var original = Project.Create(Guid.NewGuid(), "TRANSFER-LOSS", "Fictional project", null, Now);
+        Assert.Equal(ProjectWriteResult.Saved, await real.AddAsync(original, ct));
+        var failure = new OperationFailureHandler(NullLogger<OperationFailureHandler>.Instance);
+        var useCase = new SetProjectArchiveState(new ReplyLossRepository(real, commitFirst), TimeProvider.System, failure);
+        var result = await useCase.ExecuteAsync(original.Id, original.Revision, true, ct);
+        // Same reported state in both cases; prove the actual durable outcome independently.
+        Assert.Equal(ProjectOperationStatus.InfrastructureFailure, result.Status);
+        Assert.Null(result.Value);
+        Assert.False(string.IsNullOrWhiteSpace(result.ErrorId));
+        var reopened = new SqliteProjectRepository(new PimsDbContextFactory(database.DatabasePath, pooling: false));
+        var actual = await reopened.GetByIdAsync(original.Id, ct);
+        Assert.Equal(commitFirst, actual!.IsArchived);
+        Assert.Equal(original.Revision + (commitFirst ? 1 : 0), actual.Revision);
+    }
+
+    private sealed class ReplyLossRepository(IProjectRepository inner, bool commitFirst) : IProjectRepository
+    {
+        public Task<ProjectWriteResult> AddAsync(Project project, CancellationToken ct) => inner.AddAsync(project, ct);
+        public Task<Project?> GetByIdAsync(Guid id, CancellationToken ct) => inner.GetByIdAsync(id, ct);
+        public Task<IReadOnlyList<Project>> ListAsync(CancellationToken ct) => inner.ListAsync(ct);
+        public async Task<ProjectWriteResult> UpdateAsync(Project project, int expectedRevision, CancellationToken ct)
+        {
+            if (commitFirst)
+            {
+                var result = await inner.UpdateAsync(project, expectedRevision, ct);
+                // No simulated loss unless the actual repository reported successful persistence.
+                if (result != ProjectWriteResult.Saved) return result;
+            }
+            throw new IOException("Synthetic reply loss; no real user data.");
+        }
     }
 
     private sealed class SqliteTestDatabase : IAsyncDisposable
