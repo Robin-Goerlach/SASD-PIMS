@@ -171,6 +171,131 @@ public sealed class WinFormsBaselineTests
         });
     }
 
+    /// <summary>PT-03 acceptance probe: an outstanding search must not repopulate a reset view.</summary>
+    [Fact]
+    public void ProductTransferSearchResetRejectsLateResult()
+    {
+        RunInSta(() =>
+        {
+            var reader = new DeferredSearchReader();
+            using var form = new SearchForm(new SearchPims(reader), []);
+            form.CreateControl();
+            form.BindingContext = new BindingContext();
+            var query = Descendants(form).OfType<TextBox>().Single();
+            var grid = Descendants(form).OfType<DataGridView>().Single();
+            query.Text = "Atlas";
+            InvokeHandler(form, "SearchClicked");
+            Assert.Single(reader.Requests);
+            Assert.Equal("Atlas", reader.Requests[0].Query.Text);
+            InvokeHandler(form, "ResetClicked");
+            Assert.Equal(string.Empty, query.Text);
+            Assert.Null(grid.DataSource);
+            var id = Guid.NewGuid();
+            reader.Requests[0].Reply.SetResult(new SearchPage(
+                [new(SearchObjectType.Project, id, id, "PT-A", "Atlas", "PT-A", "Atlas", "Synthetic")], 1, false));
+            // The async event handler posts to the STA. Drain queued messages without UI automation or sleeps tied to service timing.
+            DrainMessages();
+            Assert.True(grid.DataSource is null, "PT-03: a late response repopulated results after explicit reset.");
+        });
+    }
+
+    /// <summary>PT-04 acceptance probe: the prior target must be unavailable during a new detail load.</summary>
+    [Fact]
+    public void ProductTransferSelectionDisablesOldActionWhileDetailsPending()
+    {
+        RunInSta(() =>
+        {
+            var first = Project.Create(Guid.NewGuid(), "PT-A", "Atlas Nord", null, DateTimeOffset.UtcNow);
+            var second = Project.Create(Guid.NewGuid(), "PT-B", "Atlas Nord Test", null, DateTimeOffset.UtcNow);
+            var repository = new DeferredDetailRepository(first, second);
+            using var form = CreateMainForTransfer(repository);
+            form.CreateControl();
+            var list = Descendants(form).OfType<ListBox>().Single(box => box.AccessibleName == "Projektliste");
+            var edit = Descendants(form).OfType<Button>().Single(button => button.AccessibleName == "Ausgewähltes Projekt bearbeiten");
+            var archive = Descendants(form).OfType<Button>().Single(button => button.AccessibleName == "Projekt archivieren oder reaktivieren");
+            var details = Descendants(form).OfType<Label>().Single(label => label.AccessibleName == "Projektdetails");
+            var failure = new OperationFailureHandler(NullLogger<OperationFailureHandler>.Instance);
+            var rows = new ListProjects(repository, failure).ExecuteAsync().GetAwaiter().GetResult().Value!;
+            list.Items.AddRange(rows.Cast<object>().ToArray());
+            list.SelectedIndex = 0;
+            DrainMessages();
+            Assert.True(edit.Enabled);
+            Assert.Contains(first.Key.Value, details.Text);
+            list.SelectedIndex = 1;
+            Assert.Equal(1, repository.DelayedReads);
+            bool unsafeWhilePending = edit.Enabled || archive.Enabled;
+            var displayedWhilePending = details.Text;
+            repository.Reply.SetResult(second);
+            // Complete the deliberately held request before asserting, avoiding pending callbacks on disposal.
+            var timeout = System.Diagnostics.Stopwatch.StartNew();
+            while (!details.Text.Contains(second.Key.Value, StringComparison.Ordinal) && timeout.Elapsed < TimeSpan.FromSeconds(5))
+            { System.Windows.Forms.Application.DoEvents(); Thread.Sleep(10); }
+            Assert.Contains(second.Key.Value, details.Text);
+            Assert.False(unsafeWhilePending,
+                $"PT-04: old target command enabled while another selection loads; previous details: {displayedWhilePending.Split(Environment.NewLine)[0]}");
+        });
+    }
+
+    private static void InvokeHandler(Form form, string name) =>
+        form.GetType().GetMethod(name, BindingFlags.Instance | BindingFlags.NonPublic)!
+            .Invoke(form, [form, EventArgs.Empty]);
+
+    private static void DrainMessages()
+    {
+        // Fixed bounded pump for local continuations; never waits on a real network or touches a live DB.
+        for (var i = 0; i < 10; i++) { System.Windows.Forms.Application.DoEvents(); Thread.Sleep(10); }
+    }
+
+    private static MainForm CreateMainForTransfer(IProjectRepository repository)
+    {
+        var failures = new OperationFailureHandler(NullLogger<OperationFailureHandler>.Instance);
+        var recovery = new NoOpRecoveryService();
+        var blockers = new EmptyBlockerRepository();
+        var requirements = new EmptyRequirementRepository();
+        var references = new EmptyReferenceRepository();
+        return new MainForm(new CreateProject(repository, TimeProvider.System, failures),
+            new LoadProject(repository, failures), new ListProjects(repository, failures),
+            new UpdateProject(repository, TimeProvider.System, failures),
+            new SetProjectArchiveState(repository, TimeProvider.System, failures),
+            new UpdateProjectSteering(repository, TimeProvider.System, failures),
+            new MarkProjectReviewed(repository, TimeProvider.System, failures),
+            new ListProjectBlockers(blockers, failures), new AddProjectBlocker(repository, blockers, TimeProvider.System, failures),
+            new ResolveProjectBlocker(blockers, TimeProvider.System, failures),
+            new ListRequirements(requirements, failures), new CreateRequirement(repository, requirements, references, failures),
+            new UpdateRequirement(requirements, references, failures), new ListExternalReferences(references, failures),
+            new SaveExternalReference(repository, requirements, references, failures),
+            new OpenExternalReference(references, new NoOpReferenceOpener(), failures),
+            new ExportProject(repository, new NoOpExportWriter(), TimeProvider.System, failures),
+            new(recovery, failures), new(recovery, failures), "synthetic.db", "synthetic-backups", "0.4.0");
+    }
+
+    private sealed class DeferredSearchReader : ISearchReader
+    {
+        public List<(SearchQuery Query, TaskCompletionSource<SearchPage> Reply)> Requests { get; } = [];
+        public Task<SearchPage> SearchAsync(SearchQuery query, CancellationToken cancellationToken = default)
+        {
+            var reply = new TaskCompletionSource<SearchPage>();
+            Requests.Add((query, reply));
+            return reply.Task;
+        }
+    }
+
+    private sealed class DeferredDetailRepository(Project first, Project second) : IProjectRepository
+    {
+        public TaskCompletionSource<Project?> Reply { get; } = new(TaskCreationOptions.RunContinuationsAsynchronously);
+        public int DelayedReads { get; private set; }
+        public Task<ProjectWriteResult> AddAsync(Project project, CancellationToken ct) => throw new NotSupportedException();
+        public Task<Project?> GetByIdAsync(Guid id, CancellationToken ct)
+        {
+            if (id == first.Id) return Task.FromResult<Project?>(first);
+            if (id != second.Id) return Task.FromResult<Project?>(null);
+            DelayedReads++;
+            return Reply.Task;
+        }
+        public Task<IReadOnlyList<Project>> ListAsync(CancellationToken ct) => Task.FromResult<IReadOnlyList<Project>>([first, second]);
+        public Task<ProjectWriteResult> UpdateAsync(Project project, int expectedRevision, CancellationToken ct) => throw new NotSupportedException();
+    }
+
     private static ProjectEditorForm CreateEditor()
     {
         var failures = new OperationFailureHandler(NullLogger<OperationFailureHandler>.Instance);
